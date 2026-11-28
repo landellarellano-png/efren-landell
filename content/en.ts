@@ -122,10 +122,7 @@ export const en: SiteContent = {
   ],
   contact: [
     { kind: "email", label: "efrenlandella@outlook.es", href: "mailto:efrenlandella@outlook.es" },
-    // TODO: replace placeholder
-    { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/tu-usuario" },
-    // TODO: replace placeholder
-    { kind: "github", label: "GitHub", href: "https://github.com/tu-usuario" },
+    { kind: "github", label: "GitHub", href: "https://github.com/landellarellano-png" },
   ],
   ui: {
     nav: {

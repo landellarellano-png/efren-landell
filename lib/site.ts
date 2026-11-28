@@ -17,10 +17,7 @@ export const siteConfig = {
   email: "efrenlandella@outlook.es",
   location: "Zapopan, Jalisco, México",
   sameAs: [
-    // TODO: reemplazar con tu URL real de LinkedIn.
-    "https://www.linkedin.com/in/tu-usuario",
-    // TODO: reemplazar con tu URL real de GitHub.
-    "https://github.com/tu-usuario",
+    "https://github.com/landellarellano-png",
   ],
   colors: {
     accent: "#2563EB",

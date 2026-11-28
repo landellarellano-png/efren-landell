@@ -45,13 +45,15 @@ Todo el texto del sitio vive en archivos de contenido tipados:
 
 Si agregas un campo en un idioma, agrégalo también en el otro; TypeScript te avisará si falta.
 
-## Reemplazar placeholders
+## Enlaces y dominio
 
-Antes de publicar, busca `tu-usuario` y `TODO` en el proyecto:
+1. **Agregar LinkedIn** (por ahora no aparece): añade esta línea al arreglo `contact` en `content/es.ts` **y** `content/en.ts` (el icono ya existe):
 
-1. **LinkedIn y GitHub**: reemplaza `https://www.linkedin.com/in/tu-usuario` y `https://github.com/tu-usuario` en
-   - `content/es.ts` y `content/en.ts` (enlaces visibles en la página)
-   - `lib/site.ts` → `sameAs` (datos estructurados para buscadores)
+   ```ts
+   { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/TU-PERFIL" },
+   ```
+
+   y agrega la misma URL a `sameAs` en `lib/site.ts` (datos estructurados para buscadores).
 2. **Dominio del sitio**: define la variable de entorno `NEXT_PUBLIC_SITE_URL` (por ejemplo `https://tudominio.com`, sin `/` final). Se usa para URLs canónicas, Open Graph, `sitemap.xml` y `robots.txt`. Si no está definida se usa `https://efren-landell.vercel.app`.
 
    Para desarrollo local puedes crear un archivo `.env.local`:
@@ -77,7 +79,7 @@ No se necesita `vercel.json`: Vercel detecta Next.js automáticamente.
    git add .
    git commit -m "CV portfolio"
    git branch -M main
-   git remote add origin https://github.com/tu-usuario/cv-portfolio.git
+   git remote add origin https://github.com/landellarellano-png/efren-landell.git
    git push -u origin main
    ```
 
