@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Efrén Landell Arellano — CV / Portafolio
 
-## Getting Started
+Sitio web personal (CV y portafolio) de **Efrén Landell Arellano**, AI Software Engineer: backend, cloud (AWS), Machine Learning y datos.
 
-First, run the development server:
+Es una sola página bilingüe: **español por defecto** con un botón para cambiar a **inglés**. El cambio de idioma ocurre del lado del cliente y la preferencia se guarda en el navegador.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router) + React 19
+- TypeScript
+- Tailwind CSS v4
+- `next-themes` (modo claro/oscuro), `motion` (animaciones), `lucide-react` (iconos)
+- Tipografías IBM Plex Sans / IBM Plex Mono vía `next/font`
+- SEO: metadatos, Open Graph, JSON-LD (`Person`), `sitemap.xml`, `robots.txt`, `manifest` e iconos generados por código
+
+## Desarrollo local
+
+Requisitos: Node.js 20 o superior.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Otros comandos útiles:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # build de producción
+npm run start   # sirve el build de producción
+npm run lint    # ESLint
+```
 
-## Learn More
+## Dónde editar el contenido
 
-To learn more about Next.js, take a look at the following resources:
+Todo el texto del sitio vive en archivos de contenido tipados:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Archivo | Uso |
+| --- | --- |
+| `content/es.ts` | Contenido en español (idioma por defecto) |
+| `content/en.ts` | Contenido en inglés |
+| `content/types.ts` | Tipos compartidos (ambos idiomas deben cumplirlos) |
+| `lib/site.ts` | Datos globales de SEO: nombre, título, descripción, URL, correo, redes |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Si agregas un campo en un idioma, agrégalo también en el otro; TypeScript te avisará si falta.
 
-## Deploy on Vercel
+## Reemplazar placeholders
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Antes de publicar, busca `tu-usuario` y `TODO` en el proyecto:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **LinkedIn y GitHub**: reemplaza `https://www.linkedin.com/in/tu-usuario` y `https://github.com/tu-usuario` en
+   - `content/es.ts` y `content/en.ts` (enlaces visibles en la página)
+   - `lib/site.ts` → `sameAs` (datos estructurados para buscadores)
+2. **Dominio del sitio**: define la variable de entorno `NEXT_PUBLIC_SITE_URL` (por ejemplo `https://tudominio.com`, sin `/` final). Se usa para URLs canónicas, Open Graph, `sitemap.xml` y `robots.txt`. Si no está definida se usa `https://efren-landell.vercel.app`.
+
+   Para desarrollo local puedes crear un archivo `.env.local`:
+
+   ```bash
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   ```
+
+## Reemplazar el CV en PDF
+
+El botón de descarga apunta a `public/cv-efren-landell-arellano.pdf`. Para actualizarlo, sustituye ese archivo por tu nueva versión **con el mismo nombre**. Si cambias el nombre, actualiza también la constante `CV_PATH` en `components/sidebar.tsx`.
+
+## Despliegue en Vercel
+
+No se necesita `vercel.json`: Vercel detecta Next.js automáticamente.
+
+### Opción A: desde GitHub (recomendada)
+
+1. Sube el proyecto a un repositorio de GitHub:
+
+   ```bash
+   git init
+   git add .
+   git commit -m "CV portfolio"
+   git branch -M main
+   git remote add origin https://github.com/tu-usuario/cv-portfolio.git
+   git push -u origin main
+   ```
+
+2. Entra a [vercel.com/new](https://vercel.com/new) y haz clic en **Import** sobre el repositorio.
+3. En **Environment Variables** agrega `NEXT_PUBLIC_SITE_URL` con la URL final del sitio (por ejemplo `https://efren-landell.vercel.app` o tu dominio propio).
+4. Haz clic en **Deploy**. Cada `git push` a `main` generará un nuevo despliegue automáticamente.
+
+Si después conectas un dominio propio, actualiza `NEXT_PUBLIC_SITE_URL` y vuelve a desplegar.
+
+### Opción B: con la CLI de Vercel
+
+```bash
+npx vercel          # primer despliegue (preview); te pedirá iniciar sesión y vincular el proyecto
+npx vercel env add NEXT_PUBLIC_SITE_URL
+npx vercel --prod   # despliegue a producción
+```

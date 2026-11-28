@@ -1,12 +1,33 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import type { Lang, SiteContent } from "@/content/types";
 import { es } from "@/content/es";
 import { en } from "@/content/en";
 
 const dictionaries: Record<Lang, SiteContent> = { es, en };
 const STORAGE_KEY = "lang";
+const CHANGE_EVENT = "lang-change";
+const DEFAULT_LANG: Lang = "es";
+
+// localStorage-backed store so the server renders "es" and the client picks up the saved choice without a setState-in-effect.
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CHANGE_EVENT, callback);
+  };
+}
+
+function getSnapshot(): Lang {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  return stored === "en" || stored === "es" ? stored : DEFAULT_LANG;
+}
+
+function getServerSnapshot(): Lang {
+  return DEFAULT_LANG;
+}
 
 interface LangContextValue {
   lang: Lang;
@@ -18,20 +39,15 @@ interface LangContextValue {
 const LangContext = createContext<LangContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("es");
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "es" || stored === "en") setLangState(stored);
-  }, []);
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }, []);
 
   const toggleLang = useCallback(() => setLang(lang === "es" ? "en" : "es"), [lang, setLang]);
