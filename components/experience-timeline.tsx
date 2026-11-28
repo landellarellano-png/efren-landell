@@ -10,7 +10,7 @@ export function ExperienceTimeline({ index }: { index: number }) {
     <Section id="experience" index={index} title={t.ui.nav.experience}>
       <RevealList as="ol" className="relative ml-1.5 border-l border-border">
         {t.experience.map((job, i) => (
-          <RevealItem as="li" key={`${job.company}-${job.role}-${i}`} className="relative pb-10 pl-8 last:pb-0">
+          <RevealItem as="li" key={i} className="relative pb-10 pl-8 last:pb-0">
             <span
               aria-hidden="true"
               className="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent bg-background"

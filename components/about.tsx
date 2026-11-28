@@ -14,8 +14,8 @@ export function About({ index }: { index: number }) {
         ))}
       </Reveal>
       <RevealList as="ul" className="mt-8 flex flex-wrap gap-2">
-        {t.about.focusAreas.map((area) => (
-          <RevealItem as="li" key={area}>
+        {t.about.focusAreas.map((area, i) => (
+          <RevealItem as="li" key={i}>
             <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-sm font-medium text-accent">
               {area}
             </span>

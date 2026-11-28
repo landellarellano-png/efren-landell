@@ -13,7 +13,7 @@ export function Education({ index }: { index: number }) {
         {t.education.map((ed, i) => (
           <RevealItem
             as="article"
-            key={`${ed.school}-${i}`}
+            key={i}
             className="flex gap-4 rounded-lg border border-border bg-surface p-5"
           >
             <span

@@ -10,7 +10,7 @@ export function Projects({ index }: { index: number }) {
     <Section id="projects" index={index} title={t.ui.nav.projects}>
       <RevealList className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {t.projects.map((project, i) => (
-          <RevealItem as="article" key={`${project.title}-${i}`} className="h-full">
+          <RevealItem as="article" key={i} className="h-full">
             <div className="flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lg hover:shadow-accent/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-accent">
                 {project.org}

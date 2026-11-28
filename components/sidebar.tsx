@@ -34,7 +34,13 @@ export function Sidebar() {
       aria-label={profile.name}
       className="bg-sidebar text-sidebar-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-80 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-sidebar-border"
     >
-      <div className="flex flex-1 flex-col gap-8 px-6 py-10 sm:px-8 lg:py-10">
+      <div className="flex flex-1 flex-col gap-8 px-6 py-10 sm:px-8 lg:pt-6 lg:pb-10">
+        {/* Language + theme toggles first, so they're visible immediately (desktop; mobile has them in MobileBar) */}
+        <div className="hidden items-center justify-between lg:flex">
+          <LanguageToggle variant="sidebar" />
+          <ThemeToggle variant="sidebar" />
+        </div>
+
         {/* Identity */}
         <div>
           <div
@@ -121,10 +127,6 @@ export function Sidebar() {
             <Download className="h-4 w-4" aria-hidden="true" />
             {t.ui.downloadCv}
           </a>
-          <div className="hidden items-center justify-between lg:flex">
-            <LanguageToggle variant="sidebar" />
-            <ThemeToggle variant="sidebar" />
-          </div>
         </div>
       </div>
     </aside>

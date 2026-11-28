@@ -6,7 +6,7 @@ import { LanguageProvider } from "@/lib/i18n";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
       <LanguageProvider>{children}</LanguageProvider>
     </ThemeProvider>
   );
