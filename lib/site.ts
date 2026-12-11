@@ -5,15 +5,17 @@
 export const siteConfig = {
   name: "Efrén Landell Arellano",
   shortName: "Efrén Landell",
-  title: "AI Software Engineer",
+  title: "Engineer | Embedded Systems, Test & Python",
+  tagline: "Embedded · System Test · Python",
+  // English is the default language, so `description` is the English one.
   description:
-    "AI Software Engineer: backend en Python, cloud en AWS, Machine Learning y datos. Maestría en ITESO. Construyo sistemas de IA escalables listos para producción.",
-  descriptionEn:
-    "AI Software Engineer: Python backend, AWS cloud, Machine Learning and data. Master's at ITESO. I build scalable, production-ready AI systems.",
+    "Mechatronics engineer finishing a Master's in Computer Systems at ITESO. RTOS-based embedded projects on NXP boards, PLC sequence testing, and Python for data and automation.",
+  descriptionEs:
+    "Ingeniero mecatrónico terminando la Maestría en Sistemas Computacionales en el ITESO. Proyectos embebidos con RTOS en tarjetas NXP, pruebas de secuencias de PLC y Python para datos y automatización.",
   // TODO: reemplazar con el dominio real (o definir NEXT_PUBLIC_SITE_URL en Vercel).
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://efren-landell.vercel.app").replace(/\/+$/, ""),
-  locale: "es_MX",
-  alternateLocale: "en_US",
+  locale: "en_US",
+  alternateLocale: "es_MX",
   email: "efrenlandella@outlook.es",
   location: "Zapopan, Jalisco, México",
   sameAs: [

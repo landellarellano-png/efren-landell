@@ -1,8 +1,8 @@
 # Efrén Landell Arellano — CV / Portafolio
 
-Sitio web personal (CV y portafolio) de **Efrén Landell Arellano**, AI Software Engineer: backend, cloud (AWS), Machine Learning y datos.
+Sitio web personal (CV y portafolio) de **Efrén Landell Arellano**, ingeniero enfocado en sistemas embebidos, pruebas de sistemas y Python.
 
-Es una sola página bilingüe: **español por defecto** con un botón para cambiar a **inglés**. El cambio de idioma ocurre del lado del cliente y la preferencia se guarda en el navegador.
+Es una sola página bilingüe: **inglés por defecto** con un botón para cambiar a **español**. El cambio de idioma ocurre del lado del cliente y la preferencia se guarda en el navegador.
 
 ## Stack
 
@@ -38,12 +38,34 @@ Todo el texto del sitio vive en archivos de contenido tipados:
 
 | Archivo | Uso |
 | --- | --- |
-| `content/es.ts` | Contenido en español (idioma por defecto) |
-| `content/en.ts` | Contenido en inglés |
+| `content/en.ts` | Contenido en inglés (idioma por defecto) |
+| `content/es.ts` | Contenido en español |
+| `content/project-media.ts` | Foto, video, diagrama y repositorio opcionales de cada proyecto |
 | `content/types.ts` | Tipos compartidos (ambos idiomas deben cumplirlos) |
 | `lib/site.ts` | Datos globales de SEO: nombre, título, descripción, URL, correo, redes |
 
 Si agregas un campo en un idioma, agrégalo también en el otro; TypeScript te avisará si falta.
+
+## Agregar foto, video, diagrama o repositorio a un proyecto
+
+Los medios de cada proyecto viven en `content/project-media.ts`, compartidos por ambos idiomas y ligados por el `id` del proyecto (`smart-lock`, etc.). Cada campo es opcional: si no existe, la tarjeta no muestra ningún espacio vacío ni enlace.
+
+1. Guarda los archivos en `public/projects/smart-lock/` (por ejemplo `photo.jpg`, `tasks.png`, `demo.mp4`).
+2. **Antes de subir la foto, tapa la dirección MAC de la placa y cualquier UID de tarjeta NFC.**
+3. Llena la entrada:
+
+   ```ts
+   "smart-lock": {
+     photo: { src: "/projects/smart-lock/photo.jpg", width: 1600, height: 1200,
+              alt: { en: "Smart lock prototype on an NXP FRDM board", es: "Prototipo de cerradura en tarjeta NXP FRDM" } },
+     diagram: { src: "/projects/smart-lock/tasks.png", width: 1600, height: 900,
+                alt: { en: "RTOS task diagram", es: "Diagrama de tareas del RTOS" } },
+     video: { src: "/projects/smart-lock/demo.mp4" }, // o una URL https:// (YouTube), que se muestra como enlace
+     repo: "https://github.com/landellarellano-png/NOMBRE-DEL-REPO",
+   },
+   ```
+
+   `width` y `height` son el tamaño real de la imagen en píxeles.
 
 ## Enlaces y dominio
 

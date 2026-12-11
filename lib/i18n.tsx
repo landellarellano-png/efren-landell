@@ -8,9 +8,9 @@ import { en } from "@/content/en";
 const dictionaries: Record<Lang, SiteContent> = { es, en };
 const STORAGE_KEY = "lang";
 const CHANGE_EVENT = "lang-change";
-const DEFAULT_LANG: Lang = "es";
+const DEFAULT_LANG: Lang = "en";
 
-// localStorage-backed store so the server renders "es" and the client picks up the saved choice without a setState-in-effect.
+// localStorage-backed store so the server renders "en" and the client picks up the saved choice without a setState-in-effect.
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
   window.addEventListener(CHANGE_EVENT, callback);

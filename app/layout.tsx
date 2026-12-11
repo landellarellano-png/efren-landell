@@ -29,13 +29,16 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "AI Software Engineer",
-    "Machine Learning",
+    "System Level Test",
+    "System Test Engineer",
+    "Embedded Systems",
+    "RTOS",
+    "NXP",
     "Python",
-    "AWS",
-    "Backend",
-    "Data Engineering",
-    "LLMs",
+    "PLC",
+    "Modbus",
+    "Hardware Validation",
+    "Tijuana",
     "Guadalajara",
     "Zapopan",
     "ITESO",
@@ -105,15 +108,17 @@ const personJsonLd = {
     },
   ],
   knowsAbout: [
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Large Language Models",
+    "System-Level Testing",
+    "Embedded Systems",
+    "Real-Time Operating Systems",
+    "NFC",
     "Python",
-    "Backend Development",
+    "PLC Programming",
+    "PID Control",
+    "Modbus",
+    "Unix/Linux",
     "Amazon Web Services",
-    "Cloud Computing",
-    "Data Engineering",
-    "MLOps",
+    "Data Analysis",
   ],
   sameAs: [...siteConfig.sameAs],
 };
@@ -121,7 +126,7 @@ const personJsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="es"
+      lang="en"
       suppressHydrationWarning
       className={`${plexSans.variable} ${plexMono.variable} antialiased`}
     >

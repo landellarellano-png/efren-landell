@@ -28,6 +28,7 @@ function texts(): string[] {
     ...es.experience.map((j) => j.role),
     ...es.projects.map((p) => p.title),
     ...es.education.map((e) => e.degree),
+    es.languages.heading,
   ];
 }
 
@@ -38,6 +39,7 @@ function textsEn(): string[] {
     ...en.experience.map((j) => j.role),
     ...en.projects.map((p) => p.title),
     ...en.education.map((e) => e.degree),
+    en.languages.heading,
   ];
 }
 
@@ -49,29 +51,29 @@ function expectAllVisible(list: string[]) {
 }
 
 describe("language switch", () => {
-  it("renders Spanish by default with every item visible", async () => {
+  it("renders English by default with every item visible", async () => {
     renderSite();
-    expect(document.documentElement.lang).toBe("es");
-    await waitFor(() => expectAllVisible(texts()));
-  });
-
-  it("keeps every item visible after switching to English and back", async () => {
-    const user = userEvent.setup();
-    renderSite();
-
-    await user.click(screen.getAllByRole("button", { name: "en" })[0]);
     expect(document.documentElement.lang).toBe("en");
     await waitFor(() => expectAllVisible(textsEn()));
+  });
+
+  it("keeps every item visible after switching to Spanish and back", async () => {
+    const user = userEvent.setup();
+    renderSite();
 
     await user.click(screen.getAllByRole("button", { name: "es" })[0]);
     expect(document.documentElement.lang).toBe("es");
     await waitFor(() => expectAllVisible(texts()));
+
+    await user.click(screen.getAllByRole("button", { name: "en" })[0]);
+    expect(document.documentElement.lang).toBe("en");
+    await waitFor(() => expectAllVisible(textsEn()));
   });
 
   it("remembers the chosen language", async () => {
     const user = userEvent.setup();
     renderSite();
-    await user.click(screen.getAllByRole("button", { name: "en" })[0]);
-    expect(window.localStorage.getItem("lang")).toBe("en");
+    await user.click(screen.getAllByRole("button", { name: "es" })[0]);
+    expect(window.localStorage.getItem("lang")).toBe("es");
   });
 });

@@ -3,23 +3,23 @@ import type { SiteContent } from "./types";
 export const en: SiteContent = {
   profile: {
     name: "Efrén Landell Arellano",
-    title: "AI Software Engineer",
-    tagline: "Backend · Cloud · AI & Data",
+    title: "Engineer | Embedded Systems, Test & Python",
+    tagline: "Embedded · System Test · Python",
     location: "Zapopan, Jalisco, Mexico",
-    availability: "Open to opportunities",
+    availability: "Open to opportunities · Open to relocation (Tijuana)",
   },
   about: {
     heading: "About me",
     paragraphs: [
-      "I'm a software engineer pursuing a Master's Degree in Computer Systems with a specialization in AI & Distributed Systems at ITESO. I build AI-powered backend and data systems: APIs in Python and Java (Spring Boot), services on AWS, relational databases, and machine learning pipelines.",
-      "My background in mechatronics and PLC programming gave me strong systems thinking and an end-to-end view from hardware to software. Today I apply that foundation to data science, data engineering, and generative AI, delivering clean, maintainable, data-informed solutions.",
+      "Mechatronics engineer finishing a Master's in Computer Systems at ITESO. I work where software meets hardware: RTOS-based projects on NXP boards, sequence testing in water treatment plants, and Python for data and automation.",
+      "My Master's coursework is complete and my thesis is pending evaluation. I'm looking for an entry-level system level test role, validating hardware and software together.",
     ],
     focusAreas: [
-      "Data Science / ML",
-      "Generative AI / LLMs",
-      "Data Engineering",
-      "Backend & Cloud (AWS)",
-      "Distributed Systems",
+      "System-Level Testing",
+      "Embedded Systems & RTOS",
+      "Hardware/Software Validation",
+      "Industrial Control (PLC, Modbus)",
+      "Python for Data & Automation",
     ],
   },
   experience: [
@@ -29,8 +29,8 @@ export const en: SiteContent = {
       period: "2025",
       type: "Contractor",
       highlights: [
-        "Managed L2 technical incidents and data-bearing asset tracking using Unix workflows and ServiceNow.",
-        "Maintained compliance with operational safety standards and SLA constraints.",
+        "Handle L2 technical incidents using Unix workflows and ServiceNow.",
+        "Track data-bearing assets within SLA and operational safety requirements.",
       ],
       tags: ["Unix/Linux", "ServiceNow", "L2 Support", "SLA"],
     },
@@ -39,72 +39,79 @@ export const en: SiteContent = {
       company: "Bto Baja Tensión de Occidente",
       period: "2023",
       highlights: [
-        "Programmed PLC control systems to improve process efficiency.",
-        "Supported hardware integration while ensuring operational safety.",
+        "Programmed and tested PLC sequences for wastewater treatment plants: valves, motors with variable frequency drives, and PID control.",
+        "Implemented Modbus communication from a PLC to a radio link reporting data to a remote building.",
       ],
-      tags: ["PLC", "Automation", "Hardware Integration"],
+      tags: ["PLC", "Sequence Testing", "PID Control", "VFDs", "Modbus"],
     },
     {
       role: "Systems Engineer Trainee",
       company: "Infosys",
       period: "2022",
       highlights: [
-        "Trained in full-stack fundamentals with Java, Spring, SQL, and Angular.",
-        "Participated in Agile development cycles using Scrum.",
+        "Trained in Java, Spring, SQL, and Angular, building foundational backend APIs.",
+        "Worked in Agile/Scrum development cycles.",
       ],
       tags: ["Java", "Spring", "SQL", "Angular", "Agile/Scrum"],
     },
   ],
   projects: [
     {
-      title: "AWS Cloud & Microservices Integration",
-      org: "ITESO",
-      description:
-        "Backend services and serverless functions on AWS that serve real-time predictions and manage file storage.",
+      id: "smart-lock",
+      title: "Smart Lock on NXP FRDM Board (RTOS)",
+      org: "ITESO · Final Project",
+      description: "A smart lock built on an NXP FRDM board running an RTOS.",
       highlights: [
-        "Architected and deployed backend services and serverless functions using AWS EC2, S3, and Lambda.",
-        "Designed RESTful endpoints to serve real-time predictions and manage media/file storage efficiently.",
+        "Unlocks with a password or an NFC card.",
+        "Related coursework exercises tested RTOS behavior such as context switching and task priorities.",
       ],
-      tags: ["AWS EC2", "S3", "Lambda", "REST APIs", "Microservices"],
+      tags: ["RTOS", "NXP FRDM", "NFC", "Embedded Systems"],
     },
     {
-      title: "Data Processing, AI & ML Pipelines",
-      org: "ITESO",
+      id: "synthetic-potholes",
+      title: "Synthetic Pothole Image Generation",
+      org: "ITESO · Master's Capstone (in progress)",
       description:
-        "Automated Python pipelines that take data from ingestion to deployed classification models.",
-      highlights: [
-        "Automated data ingestion, preprocessing, exploratory analysis, and feature engineering with Pandas, NumPy, and Scikit-learn.",
-        "Deployed classification models through backend interfaces.",
-      ],
-      tags: ["Python", "Pandas", "NumPy", "Scikit-learn", "Machine Learning"],
+        "Developing a method to generate synthetic images of road potholes as part of the Master's capstone project.",
+      highlights: [],
+      tags: ["Synthetic Data", "Image Generation"],
     },
     {
-      title: "Backend & Database Training",
-      org: "Infosys",
-      description: "Foundational backend APIs built as a team within Agile sprints.",
+      id: "data-ml-aws",
+      title: "Data Processing, ML & AWS",
+      org: "ITESO",
+      description: "Python data pipelines and backend services on AWS.",
       highlights: [
-        "Built backend APIs using Java, SQL, and JavaScript.",
-        "Delivered iteratively within Agile/Scrum sprints.",
+        "Built Python data ingestion and feature-engineering workflows with Pandas, NumPy, and Scikit-learn.",
+        "Deployed backend services on AWS EC2, S3, and Lambda with REST endpoints.",
       ],
-      tags: ["Java", "SQL", "JavaScript", "Agile/Scrum"],
+      tags: ["Python", "Pandas", "NumPy", "Scikit-learn", "AWS", "REST APIs"],
     },
   ],
   skills: [
     {
-      category: "Programming & Backend",
-      items: ["Python", "Java (Spring Boot)", "C#", ".NET", "JavaScript", "SQL", "C", "C++"],
+      category: "Programming",
+      items: ["Python", "C and C++ (academic)", "C#", ".NET", "Java", "SQL", "JavaScript"],
     },
     {
-      category: "Cloud & DevOps",
-      items: ["AWS (EC2, S3, Lambda)", "Git", "GitHub", "Unix/Linux"],
+      category: "Embedded & Hardware",
+      items: [
+        "RTOS (task priorities, context switching)",
+        "NFC",
+        "Lab instruments (circuit building, signal & protocol reading)",
+        "PLC",
+        "PID",
+        "VFDs",
+        "Modbus",
+      ],
     },
     {
-      category: "Data & AI",
-      items: ["Data Analysis", "Machine Learning Pipelines", "PyTorch", "Pandas", "NumPy", "Scikit-learn"],
+      category: "Systems & Cloud",
+      items: ["Unix/Linux", "Git", "GitHub", "ServiceNow", "AWS (EC2, S3, Lambda)"],
     },
     {
-      category: "Architecture & Methods",
-      items: ["REST APIs", "Microservices", "Relational Databases", "Agile/Scrum"],
+      category: "Data",
+      items: ["Pandas", "NumPy", "Scikit-learn", "PyTorch"],
     },
   ],
   education: [
@@ -112,7 +119,8 @@ export const en: SiteContent = {
       degree: "Master's Degree in Computer Systems (AI & Distributed Systems)",
       school: "ITESO, Universidad Jesuita de Guadalajara",
       period: "2024 – Present",
-      detail: "Focus: Cloud Computing (AWS), Scalable AI Architectures, Microservices, Distributed Systems.",
+      detail:
+        "Coursework completed, thesis pending evaluation. Coursework: Design of Operating Systems for Embedded Environments, Cloud Computing, Distributed Systems, AI Architectures.",
     },
     {
       degree: "Bachelor of Engineering in Mechatronics",
@@ -120,6 +128,10 @@ export const en: SiteContent = {
       period: "2018 – 2021",
     },
   ],
+  languages: {
+    heading: "Languages",
+    items: ["Spanish (native)", "English (professional working proficiency)"],
+  },
   contact: [
     { kind: "email", label: "efrenlandella@outlook.es", href: "mailto:efrenlandella@outlook.es" },
     { kind: "github", label: "GitHub", href: "https://github.com/landellarellano-png" },
@@ -138,8 +150,15 @@ export const en: SiteContent = {
     toggleTheme: "Toggle light/dark theme",
     contactHeading: "Let's talk",
     contactText:
-      "Looking for someone to build backend, data, or AI systems? I'd love to hear about your team and your projects.",
+      "Hiring for system test, validation, or embedded roles? I'd be glad to hear about your team and the systems you test.",
     contactCta: "Get in touch",
     footer: "© 2026 Efrén Landell Arellano · Built with code and curiosity.",
+    projectMedia: {
+      photo: "Photo",
+      diagram: "Task diagram",
+      video: "Demo video",
+      watchVideo: "Watch demo",
+      repo: "Source code",
+    },
   },
 };

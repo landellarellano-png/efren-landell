@@ -63,11 +63,11 @@ export default function OpengraphImage() {
           >
             {siteConfig.name}
           </div>
-          <div style={{ display: "flex", marginTop: 24, fontSize: 40, fontWeight: 600, color: "#2563EB" }}>
+          <div style={{ display: "flex", marginTop: 24, fontSize: 36, fontWeight: 600, color: "#2563EB", lineHeight: 1.25 }}>
             {siteConfig.title}
           </div>
           <div style={{ display: "flex", marginTop: 20, fontSize: 30, color: "#4B5563" }}>
-            Backend · Cloud · AI &amp; Data
+            {siteConfig.tagline}
           </div>
         </div>
       </div>

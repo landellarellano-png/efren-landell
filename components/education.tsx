@@ -1,6 +1,6 @@
 "use client";
 
-import { GraduationCap } from "lucide-react";
+import { GraduationCap, Languages } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { RevealItem, RevealList } from "./reveal";
 import { Section } from "./section";
@@ -32,6 +32,18 @@ export function Education({ index }: { index: number }) {
             </div>
           </RevealItem>
         ))}
+        <RevealItem as="article" className="flex gap-4 rounded-lg border border-border bg-surface p-5">
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent"
+          >
+            <Languages className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-semibold text-foreground">{t.languages.heading}</h3>
+            <p className="mt-0.5 text-sm font-medium text-accent">{t.languages.items.join(" · ")}</p>
+          </div>
+        </RevealItem>
       </RevealList>
     </Section>
   );

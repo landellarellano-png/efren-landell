@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${siteConfig.name} — ${siteConfig.title}`,
     short_name: siteConfig.shortName,
     description: siteConfig.description,
-    lang: "es-MX",
+    lang: "en-US",
     start_url: "/",
     display: "standalone",
     background_color: siteConfig.colors.light,

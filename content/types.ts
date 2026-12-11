@@ -5,8 +5,8 @@ export type Lang = "es" | "en";
 
 export interface Profile {
   name: string; // "Efrén Landell Arellano"
-  title: string; // "AI Software Engineer"
-  tagline: string; // short line under title, e.g. "Backend · Cloud · AI & Data"
+  title: string; // "Engineer | Embedded Systems, Test & Python"
+  tagline: string; // short line under title, e.g. "Embedded · System Test · Python"
   location: string; // "Zapopan, Jalisco, México"
   availability: string; // e.g. "Open to opportunities"
 }
@@ -27,8 +27,10 @@ export interface Experience {
 }
 
 export interface Project {
+  /** Stable key, shared by both languages. Links the card to its entry in content/project-media.ts. */
+  id: string;
   title: string;
-  org: string; // "ITESO" | "Infosys"
+  org: string; // e.g. "ITESO · Final Project"
   description: string;
   highlights: string[];
   tags: string[];
@@ -55,6 +57,8 @@ export interface UILabels {
   contactText: string;
   contactCta: string;
   footer: string; // e.g. "© 2026 Efrén Landell Arellano"
+  /** Labels for the optional project media and links (only shown when that media exists). */
+  projectMedia: { photo: string; diagram: string; video: string; watchVideo: string; repo: string };
 }
 
 export interface SiteContent {
@@ -64,6 +68,8 @@ export interface SiteContent {
   projects: Project[];
   skills: SkillGroup[];
   education: Education[];
+  /** Shown as the last card of the Education section. */
+  languages: { heading: string; items: string[] };
   contact: ContactLink[];
   ui: UILabels;
 }
